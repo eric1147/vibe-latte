@@ -53,7 +53,7 @@ nav a:hover{text-decoration:underline wavy var(--bow) 2px;text-underline-offset:
 
 /* 히어로: 강아지가 이름 글자 위에 엎드려 있다 */
 .hero{--size:min(38vw,300px,calc(86vw / var(--n,2)));--dog:min(84vw,500px);text-align:center;padding:clamp(12px,3vh,40px) 0 clamp(72px,10vw,120px)}
-.hero svg{position:relative;width:var(--dog);margin:0 auto calc(var(--dog) * -.064 - var(--size) * .155);overflow:visible}
+.hero img{display:block;position:relative;width:var(--dog);height:auto;margin:0 auto calc(var(--dog) * -.03 - var(--size) * .13)}
 h1{font-size:var(--size);line-height:1;white-space:nowrap}
 .hero p{margin-top:18px;padding-inline:20px;font-size:clamp(20px,2.4vw,28px);line-height:1.5;text-wrap:balance}
 
@@ -94,9 +94,7 @@ section{padding-bottom:clamp(88px,11vw,150px);scroll-margin-top:32px}
 @media screen and (prefers-reduced-motion:no-preference){
   .js .rise{opacity:0;transform:translateY(70px)}
   .js .in .rise{opacity:1;transform:none;transition:opacity .8s ease-out,transform .9s cubic-bezier(.2,.8,.3,1)}
-  .wag{transform-origin:440px 210px;animation:wag 3.6s ease-in-out infinite alternate}
   .blink{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
-  @keyframes wag{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
   @keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -115,27 +113,21 @@ section{padding-bottom:clamp(88px,11vw,150px);scroll-margin-top:32px}
 
 <main>
 <div class="hero">
-  <svg viewBox="0 0 520 330" aria-hidden="true">
-    <defs>
+  <img src="latte.webp" width="1000" height="831" alt="앞발을 뻗고 엎드려 활짝 웃는 골든 리트리버" fetchpriority="high">
+
+  <!-- ▼ 강아지 이름은 여기 한 곳만 바꾸면 됩니다 (글자 크기와 브라우저 탭 제목도 따라 바뀜) -->
+  <h1 id="name">라떼</h1>
+  <!-- ▼ 한 줄 소개 -->
+  <p>산책 소리에 제일 먼저 일어나는 골든 리트리버 아가씨입니다.</p>
+</div>
+
+<section id="likes"><div class="wrap rise">
+  <h2>좋아하는 것</h2>
+  <!-- 아래 카드와 하루 일과 그림이 함께 쓰는 얼굴·색 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
       <linearGradient id="gHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9d0"/><stop offset=".2" stop-color="#f8ddb8"/><stop offset=".5" stop-color="#efc594"/></linearGradient>
       <linearGradient id="gEar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d0a3"/><stop offset=".45" stop-color="#e0ad7a"/><stop offset="1" stop-color="#d29a69"/></linearGradient>
-    </defs>
-    <g class="wag">
-      <path class="m" d="M428 186C474 158 520 196 516 262Q514 306 496 330Q493 318 487 311Q483 324 470 328Q472 312 466 303Q458 310 446 308Q455 290 450 268Q446 240 428 234Z"/>
-      <path class="f" d="M428 186C470 160 512 196 508 250Q506 264 502 272Q498 264 494 262Q490 276 482 284Q480 270 474 264Q468 274 458 276Q456 238 428 236Z"/>
-      <path class="s" d="M458 196q22 10 26 40M446 214q16 10 19 34"/>
-    </g>
-    <path class="w" d="M150 240H440Q434 264 418 271Q414 260 404 255Q396 270 378 275Q376 262 366 256Q356 271 338 273Q337 262 327 256Q317 269 300 271Q297 258 288 253H150Z"/>
-    <path class="f" d="M110 252C100 170 180 116 296 110C410 106 468 152 462 222Q460 252 430 252Z"/>
-    <path class="e" opacity=".45" d="M250 116C330 100 420 108 450 170C400 138 320 136 250 150Z"/>
-    <path class="s" d="M300 152q18 7 22 24M344 146q18 8 21 27M292 198q16 7 18 24M336 204q15 8 16 22M378 240C360 196 388 160 428 170M404 128q15 7 20 20"/>
-    <path class="f" d="M90 200h62v66a31 30 0 0 1-62 0ZM190 200h62v66a31 30 0 0 1-62 0Z"/>
-    <path class="m" d="M90 262Q98 254 104 260Q112 252 121 259Q130 252 138 260Q146 254 152 262V268a31 29 0 0 1-62 0ZM190 262Q198 254 204 260Q212 252 221 259Q230 252 238 260Q246 254 252 262V268a31 29 0 0 1-62 0Z"/>
-    <path class="l" style="stroke:var(--deep)" d="M111 282v11M131 282v11M211 282v11M231 282v11"/>
-    <path class="w" d="M84 150C70 176 66 200 74 222Q80 216 86 217Q84 234 94 246Q100 238 107 238Q108 256 124 268Q128 256 136 252Q144 270 166 282Q172 264 182 256Q192 270 212 270Q212 254 220 244Q232 250 246 246Q244 232 250 222Q260 224 268 218Q274 186 256 150Z"/>
-    <path class="s" style="stroke:var(--fur)" d="M88 196q0 14 5 24M106 214q3 12 9 20M250 198q-2 12-8 22M228 222q-3 10-9 16M146 246q4 10 10 16M196 246q-3 8-9 14"/>
-    <path fill="none" stroke="#2c2833" stroke-width="9" stroke-linecap="round" d="M96 210Q122 253 172 254Q220 253 246 210"/>
-    <circle cx="172" cy="268" r="12.5" fill="#dfe8ee" stroke="#9fb0bd" stroke-width="2.5"/><path d="M165 264q4-5 9-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    
     <g id="face">
       <path class="gh" d="M170 20C204 20 232 34 243 66C252 92 254 122 246 150C238 180 214 204 170 204S102 180 94 150C86 122 88 92 97 66C108 34 136 20 170 20Z"/>
       <path class="n" d="M108 150Q104 152 107 160Q112 170 114 182Q124 236 170 237Q216 236 226 182Q228 170 233 160Q236 152 232 150Q204 176 170 172Q136 176 108 150Z"/>
@@ -154,16 +146,7 @@ section{padding-bottom:clamp(88px,11vw,150px);scroll-margin-top:32px}
       <g transform="translate(340) scale(-1 1)"><use href="#ear"/></g>
       <g transform="translate(240 50) scale(1.15)"><g id="flower"><g class="p"><circle cy="-9" r="7.5"/><circle cx="8.6" cy="-2.8" r="7.5"/><circle cx="5.3" cy="7.3" r="7.5"/><circle cx="-5.3" cy="7.3" r="7.5"/><circle cx="-8.6" cy="-2.8" r="7.5"/></g><circle r="5.5" fill="#ffdf7a"/></g></g>
     </g>
-  </svg>
-
-  <!-- ▼ 강아지 이름은 여기 한 곳만 바꾸면 됩니다 (글자 크기와 브라우저 탭 제목도 따라 바뀜) -->
-  <h1 id="name">라떼</h1>
-  <!-- ▼ 한 줄 소개 -->
-  <p>산책 소리에 제일 먼저 일어나는 골든 리트리버 아가씨입니다.</p>
-</div>
-
-<section id="likes"><div class="wrap rise">
-  <h2>좋아하는 것</h2>
+  </defs></svg>
   <ul class="cards">
     <li>
       <svg viewBox="0 0 300 220" aria-hidden="true">
